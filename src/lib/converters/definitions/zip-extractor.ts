@@ -8,7 +8,6 @@ const zipExtractor: ConverterDefinition = {
   shortDescription: "Extract files from a .zip archive in your browser.",
   icon: FolderOpen,
   keywords: ["unzip", "extract zip", "open zip file", "zip extractor", "decompress zip"],
-  isNew: true,
   kind: "zip-extract",
   acceptedExtensions: ["zip"],
   faq: [

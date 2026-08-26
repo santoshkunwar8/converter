@@ -8,7 +8,6 @@ const zipCreator: ConverterDefinition = {
   shortDescription: "Bundle multiple files into a .zip archive in your browser.",
   icon: FolderArchive,
   keywords: ["zip files", "create zip", "make a zip file", "bundle files", "compress files to zip"],
-  isNew: true,
   kind: "zip-create",
   faq: [
     {

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllCalculators } from "@/lib/calculators/registry";
 import { getAllConverters } from "@/lib/converters/registry";
+import { FORMAT_PAIRS } from "@/lib/converters/format-pairs";
 import { CATEGORY_LIST } from "@/lib/categories";
 import { getCategoryHref, getToolHref } from "@/lib/routes";
 import { SITE_URL } from "@/lib/constants";
@@ -45,5 +46,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticPages, ...categoryPages, ...calculatorPages, ...converterPages];
+  const formatPairPages: MetadataRoute.Sitemap = Object.entries(FORMAT_PAIRS).flatMap(([slug, pairs]) =>
+    pairs.map((pair) => ({
+      url: `${SITE_URL}/converters/${slug}/${pair.slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      // Slightly above the parent tool page — these are the exact-match landing
+      // pages meant to catch specific "X to Y" search queries.
+      priority: 0.85,
+    })),
+  );
+
+  return [...staticPages, ...categoryPages, ...calculatorPages, ...converterPages, ...formatPairPages];
 }

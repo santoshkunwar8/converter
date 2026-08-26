@@ -99,6 +99,7 @@ export function ZipExtractorView({ slug }: { slug: string }) {
           onFiles={handleFiles}
           title="Drop a .zip file here or click to browse"
           description="Processed locally, never uploaded."
+          formats={["ZIP"]}
         />
 
         <div className="mt-6 flex flex-wrap gap-2" data-no-print="true">

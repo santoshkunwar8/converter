@@ -18,7 +18,6 @@ const fontConverter: ConverterDefinition = {
     "convert font format",
     "web font converter",
   ],
-  isNew: true,
   kind: "font",
   outputFormats: FONT_OUTPUT_FORMATS,
   faq: [

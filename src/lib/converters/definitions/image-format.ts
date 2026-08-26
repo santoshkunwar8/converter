@@ -24,7 +24,6 @@ const imageFormat: ConverterDefinition = {
     "convert image format",
     "image format converter",
   ],
-  isNew: true,
   kind: "file",
   acceptedInputTypes: IMAGE_INPUT_TYPES,
   outputFormats: IMAGE_OUTPUT_FORMATS,

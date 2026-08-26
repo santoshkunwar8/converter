@@ -6,10 +6,12 @@ import {
   getRelatedConverters,
   toToolSummary,
 } from "@/lib/converters/registry";
+import Link from "next/link";
 import { CATEGORIES } from "@/lib/categories";
 import { buildMetadata } from "@/lib/seo";
 import { getToolHref } from "@/lib/routes";
 import { softwareApplicationJsonLd } from "@/lib/schema";
+import { FORMAT_PAIRS, cleanFormatLabel } from "@/lib/converters/format-pairs";
 import { JsonLd } from "@/components/shared/json-ld";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { ConverterShell } from "@/components/converters/converter-shell";
@@ -149,6 +151,27 @@ export default async function ConverterPage({ params }: { params: Promise<PagePa
           <ColorConverterView slug={conv.slug} />
         )}
       </div>
+
+      {FORMAT_PAIRS[conv.slug] && FORMAT_PAIRS[conv.slug].length > 0 && "outputFormats" in conv && (
+        <div className="mt-10">
+          <h2 className="text-lg font-semibold tracking-tight">Popular conversions</h2>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {FORMAT_PAIRS[conv.slug].map((pair) => {
+              const toFormat = conv.outputFormats.find((f) => f.id === pair.toFormatId);
+              if (!toFormat) return null;
+              return (
+                <Link
+                  key={pair.slug}
+                  href={`/converters/${conv.slug}/${pair.slug}`}
+                  className="rounded-full border border-border px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                >
+                  {pair.fromLabel} to {cleanFormatLabel(toFormat.label)}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       <div className="mt-10 space-y-6">
         <FaqAccordion faqs={conv.faq} />

@@ -27,11 +27,15 @@ interface QueuedFont {
 interface FontConverterViewProps {
   slug: string;
   outputFormats: FileFormatOption[];
+  /** Pre-selects the output format — used by exact-match landing pages like /ttf-to-woff2. */
+  initialFormatId?: string;
 }
 
-export function FontConverterView({ slug, outputFormats }: FontConverterViewProps) {
+export function FontConverterView({ slug, outputFormats, initialFormatId }: FontConverterViewProps) {
   const [files, setFiles] = useState<QueuedFont[]>([]);
-  const [outputFormatId, setOutputFormatId] = useState(outputFormats[0].id);
+  const [outputFormatId, setOutputFormatId] = useState(
+    outputFormats.find((f) => f.id === initialFormatId)?.id ?? outputFormats[0].id,
+  );
   const filesRef = useRef<QueuedFont[]>([]);
   const { addRecent } = useRecent();
 
@@ -127,7 +131,8 @@ export function FontConverterView({ slug, outputFormats }: FontConverterViewProp
           accept={acceptAttr}
           onFiles={handleFiles}
           title="Drop a font file here or click to browse"
-          description="TTF, OTF, WOFF, or WOFF2. Processed locally, never uploaded."
+          description="Processed locally, never uploaded."
+          formats={["TTF", "OTF", "WOFF", "WOFF2"]}
         />
 
         <div className="mt-6 space-y-1.5">

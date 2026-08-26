@@ -17,7 +17,6 @@ const imageToPdf: ConverterDefinition = {
     "convert images to pdf",
     "combine images into pdf",
   ],
-  isNew: true,
   kind: "file-combine",
   acceptedInputTypes: IMAGE_INPUT_TYPES,
   outputFormat: { id: "pdf", label: "PDF", mimeType: "application/pdf", extension: "pdf" },

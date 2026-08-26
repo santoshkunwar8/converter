@@ -64,6 +64,22 @@ export function itemListJsonLd(items: ItemListEntry[]) {
   };
 }
 
+/** For an exact-match "convert X to Y" landing page — eligible for HowTo rich results in Google. */
+export function howToJsonLd(options: { name: string; description: string; totalTime?: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: options.name,
+    description: options.description,
+    totalTime: options.totalTime ?? "PT1M",
+    step: [
+      { "@type": "HowToStep", position: 1, name: "Upload your file", text: "Drag and drop your file, or click to browse and select it." },
+      { "@type": "HowToStep", position: 2, name: "Choose the output format", text: "The target format is already selected for you on this page." },
+      { "@type": "HowToStep", position: 3, name: "Download the result", text: "Once conversion finishes, click Download to save the converted file." },
+    ],
+  };
+}
+
 interface SoftwareApplicationOptions {
   name: string;
   description: string;

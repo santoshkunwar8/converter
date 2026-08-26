@@ -33,15 +33,20 @@ interface ImageFormatConverterViewProps {
   slug: string;
   acceptedInputTypes: string[];
   outputFormats: FileFormatOption[];
+  /** Pre-selects the output format — used by exact-match landing pages like /jpg-to-png. */
+  initialFormatId?: string;
 }
 
 export function ImageFormatConverterView({
   slug,
   acceptedInputTypes,
   outputFormats,
+  initialFormatId,
 }: ImageFormatConverterViewProps) {
   const [files, setFiles] = useState<QueuedFile[]>([]);
-  const [outputFormatId, setOutputFormatId] = useState(outputFormats[0].id);
+  const [outputFormatId, setOutputFormatId] = useState(
+    outputFormats.find((f) => f.id === initialFormatId)?.id ?? outputFormats[0].id,
+  );
   const [quality, setQuality] = useState(0.9);
   const filesRef = useRef<QueuedFile[]>([]);
   const { addRecent } = useRecent();
@@ -167,7 +172,8 @@ export function ImageFormatConverterView({
           accept={acceptedInputTypes.join(",")}
           onFiles={handleFiles}
           title="Drop images here or click to browse"
-          description="JPG, PNG, WebP, GIF, BMP, AVIF, or SVG — up to 25 MB each. Processed locally, never uploaded."
+          description="Up to 25 MB each. Processed locally, never uploaded."
+          formats={["JPG", "PNG", "WEBP", "GIF", "BMP", "AVIF", "SVG"]}
         />
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2">

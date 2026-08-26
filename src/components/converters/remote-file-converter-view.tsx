@@ -36,11 +36,20 @@ interface RemoteFileConverterViewProps {
   slug: string;
   acceptedExtensions: string[];
   outputFormats: FileFormatOption[];
+  /** Pre-selects the output format — used by exact-match landing pages like /docx-to-pdf. */
+  initialFormatId?: string;
 }
 
-export function RemoteFileConverterView({ slug, acceptedExtensions, outputFormats }: RemoteFileConverterViewProps) {
+export function RemoteFileConverterView({
+  slug,
+  acceptedExtensions,
+  outputFormats,
+  initialFormatId,
+}: RemoteFileConverterViewProps) {
   const [files, setFiles] = useState<QueuedFile[]>([]);
-  const [outputFormatId, setOutputFormatId] = useState(outputFormats[0].id);
+  const [outputFormatId, setOutputFormatId] = useState(
+    outputFormats.find((f) => f.id === initialFormatId)?.id ?? outputFormats[0].id,
+  );
   const filesRef = useRef<QueuedFile[]>([]);
   const { addRecent } = useRecent();
   const configured = isConversionApiConfigured();
@@ -145,6 +154,7 @@ export function RemoteFileConverterView({ slug, acceptedExtensions, outputFormat
           onFiles={handleFiles}
           title="Drop a file here or click to browse"
           description={`Up to ${formatBytes(MAX_UPLOAD_BYTES)}. Uploaded to our own server, converted, then deleted within an hour.`}
+          formats={acceptedExtensions.map((ext) => ext.toUpperCase())}
         />
 
         <div className="mt-6 space-y-1.5">

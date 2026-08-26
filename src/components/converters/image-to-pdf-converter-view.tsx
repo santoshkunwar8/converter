@@ -135,7 +135,8 @@ export function ImageToPdfConverterView({ slug, acceptedInputTypes }: ImageToPdf
           accept={acceptedInputTypes.join(",")}
           onFiles={handleFiles}
           title="Drop images here or click to browse"
-          description="JPG, PNG, WebP, GIF, BMP, or AVIF — up to 25 MB each. Processed locally, never uploaded."
+          description="Up to 25 MB each. Processed locally, never uploaded."
+          formats={["JPG", "PNG", "WEBP", "GIF", "BMP", "AVIF"]}
         />
 
         <div className="mt-6 flex flex-wrap gap-2" data-no-print="true">
