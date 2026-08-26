@@ -21,7 +21,7 @@ const color: ConverterDefinition = {
       answer: "Yes — shorthand hex codes like #fff are automatically expanded to #ffffff.",
     },
   ],
-  relatedSlugs: ["typography"],
+  relatedSlugs: ["typography", "image-format"],
 };
 
 export default color;

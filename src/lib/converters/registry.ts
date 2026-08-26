@@ -14,6 +14,20 @@ export function getAllConverters(): ConverterDefinition[] {
   return converters;
 }
 
+const FILE_CONVERTER_KINDS = new Set<ConverterDefinition["kind"]>([
+  "file",
+  "file-combine",
+  "remote-file",
+  "font",
+  "zip-create",
+  "zip-extract",
+]);
+
+/** True for any converter whose UI is a file transformation, not numeric/visual math. */
+export function isFileConverter(def: ConverterDefinition): boolean {
+  return FILE_CONVERTER_KINDS.has(def.kind);
+}
+
 export function getConverterBySlug(slug: string): ConverterDefinition | undefined {
   return bySlug.get(slug);
 }

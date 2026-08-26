@@ -64,7 +64,79 @@ export interface CurrencyConverterDefinition extends ConverterBase {
   fetchRates: () => Promise<CurrencyRates>;
 }
 
+export interface FileFormatOption {
+  id: string;
+  label: string;
+  mimeType: string;
+  extension: string;
+}
+
+/**
+ * For converters that transform an uploaded file entirely client-side (e.g.
+ * image format conversion via Canvas) rather than compute a numeric result.
+ * Rendered by a dedicated component instead of ConverterShell. No `convert`
+ * function here — the transformation logic lives in that component/a shared
+ * engine module, mirroring how Color's math lives in ColorConverterView.
+ */
+export interface FileConverterDefinition extends ConverterBase {
+  kind: "file";
+  acceptedInputTypes: string[];
+  outputFormats: FileFormatOption[];
+}
+
+/**
+ * For converters that combine several uploaded files into a single output
+ * file (e.g. Image to PDF: many images -> one PDF), as opposed to `"file"`
+ * which converts each input independently into its own output.
+ */
+export interface FileCombineConverterDefinition extends ConverterBase {
+  kind: "file-combine";
+  acceptedInputTypes: string[];
+  outputFormat: FileFormatOption;
+}
+
+/**
+ * For conversions that can't run in the browser (DOCX/PPTX/XLSX <-> PDF via
+ * LibreOffice, audio/video via FFmpeg) — each file is uploaded to a
+ * self-hosted conversion API (see /conversion-server) as an async job, polled
+ * until done, then downloaded. Extensions (not MIME types) gate accepted
+ * input, since office-document MIME types are unreliable across browsers/OS.
+ */
+export interface RemoteFileConverterDefinition extends ConverterBase {
+  kind: "remote-file";
+  acceptedExtensions: string[];
+  outputFormats: FileFormatOption[];
+}
+
+/**
+ * For font format conversion (TTF/OTF/WOFF/WOFF2) via fonteditor-core —
+ * client-side like `"file"`, but a distinct kind since it's rendered by its
+ * own view (no quality slider or thumbnail preview) and gates input by
+ * extension rather than MIME type (font MIME types are unreliable).
+ */
+export interface FontConverterDefinition extends ConverterBase {
+  kind: "font";
+  outputFormats: FileFormatOption[];
+}
+
+/** For Zip File Creator: any files -> one .zip. Its own kind (not `"file-combine"`, which is Image to PDF's pdf-lib-specific shape) since it accepts any file type and always outputs .zip. */
+export interface ZipCreateConverterDefinition extends ConverterBase {
+  kind: "zip-create";
+}
+
+/** For Zip File Extractor: one .zip -> every file inside it — the inverse of `"zip-create"`. */
+export interface ZipExtractConverterDefinition extends ConverterBase {
+  kind: "zip-extract";
+  acceptedExtensions: string[];
+}
+
 export type ConverterDefinition =
   | NumericConverterDefinition
   | VisualConverterDefinition
-  | CurrencyConverterDefinition;
+  | CurrencyConverterDefinition
+  | FileConverterDefinition
+  | FileCombineConverterDefinition
+  | RemoteFileConverterDefinition
+  | FontConverterDefinition
+  | ZipCreateConverterDefinition
+  | ZipExtractConverterDefinition;

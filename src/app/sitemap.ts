@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE_URL, lastModified, changeFrequency: "daily", priority: 1 },
     { url: `${SITE_URL}/calculators`, lastModified, changeFrequency: "daily", priority: 0.9 },
     { url: `${SITE_URL}/converters`, lastModified, changeFrequency: "daily", priority: 0.9 },
+    { url: `${SITE_URL}/converters/files`, lastModified, changeFrequency: "daily", priority: 0.9 },
     { url: `${SITE_URL}/search`, lastModified, changeFrequency: "weekly", priority: 0.4 },
     { url: `${SITE_URL}/about`, lastModified, changeFrequency: "monthly", priority: 0.3 },
     { url: `${SITE_URL}/privacy`, lastModified, changeFrequency: "yearly", priority: 0.2 },

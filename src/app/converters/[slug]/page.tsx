@@ -15,6 +15,12 @@ import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { ConverterShell } from "@/components/converters/converter-shell";
 import { ColorConverterView } from "@/components/converters/color-converter-view";
 import { CurrencyConverterShell } from "@/components/converters/currency-converter-shell";
+import { ImageFormatConverterView } from "@/components/converters/image-format-converter-view";
+import { ImageToPdfConverterView } from "@/components/converters/image-to-pdf-converter-view";
+import { RemoteFileConverterView } from "@/components/converters/remote-file-converter-view";
+import { FontConverterView } from "@/components/converters/font-converter-view";
+import { ZipCreatorView } from "@/components/converters/zip-creator-view";
+import { ZipExtractorView } from "@/components/converters/zip-extractor-view";
 import { FaqAccordion } from "@/components/shared/faq-accordion";
 import { RelatedTools } from "@/components/shared/related-tools";
 import { EmptyState } from "@/components/shared/empty-state";
@@ -119,6 +125,26 @@ export default async function ConverterPage({ params }: { params: Promise<PagePa
               rates={rates}
             />
           )
+        ) : conv.kind === "file" ? (
+          <ImageFormatConverterView
+            slug={conv.slug}
+            acceptedInputTypes={conv.acceptedInputTypes}
+            outputFormats={conv.outputFormats}
+          />
+        ) : conv.kind === "file-combine" ? (
+          <ImageToPdfConverterView slug={conv.slug} acceptedInputTypes={conv.acceptedInputTypes} />
+        ) : conv.kind === "remote-file" ? (
+          <RemoteFileConverterView
+            slug={conv.slug}
+            acceptedExtensions={conv.acceptedExtensions}
+            outputFormats={conv.outputFormats}
+          />
+        ) : conv.kind === "font" ? (
+          <FontConverterView slug={conv.slug} outputFormats={conv.outputFormats} />
+        ) : conv.kind === "zip-create" ? (
+          <ZipCreatorView slug={conv.slug} />
+        ) : conv.kind === "zip-extract" ? (
+          <ZipExtractorView slug={conv.slug} />
         ) : (
           <ColorConverterView slug={conv.slug} />
         )}
