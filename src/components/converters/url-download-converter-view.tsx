@@ -28,11 +28,20 @@ interface UrlDownloadConverterViewProps {
   slug: string;
   platformLabel: string;
   outputFormats: FileFormatOption[];
+  /** Pre-selects the output format — used by exact-match landing pages like /youtube-to-mp3. */
+  initialFormatId?: string;
 }
 
-export function UrlDownloadConverterView({ slug, platformLabel, outputFormats }: UrlDownloadConverterViewProps) {
+export function UrlDownloadConverterView({
+  slug,
+  platformLabel,
+  outputFormats,
+  initialFormatId,
+}: UrlDownloadConverterViewProps) {
   const [url, setUrl] = useState("");
-  const [outputFormatId, setOutputFormatId] = useState(outputFormats[0].id);
+  const [outputFormatId, setOutputFormatId] = useState(
+    outputFormats.find((f) => f.id === initialFormatId)?.id ?? outputFormats[0].id,
+  );
   const [status, setStatus] = useState<Status>("idle");
   const [jobId, setJobId] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);

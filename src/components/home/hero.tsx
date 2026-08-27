@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { Sparkles, Calculator, ArrowLeftRight, Files, type LucideIcon } from "lucide-react";
+import { Sparkles, Calculator, ArrowLeftRight, Files, Download, type LucideIcon } from "lucide-react";
 import { SearchTrigger } from "@/components/shared/search-trigger";
 
 interface HeroProps {
   calculatorCount: number;
   converterCount: number;
   fileConverterCount: number;
+  downloaderCount: number;
 }
 
 interface Service {
@@ -18,8 +19,8 @@ interface Service {
   isNew?: boolean;
 }
 
-export function Hero({ calculatorCount, converterCount, fileConverterCount }: HeroProps) {
-  const toolCount = calculatorCount + converterCount + fileConverterCount;
+export function Hero({ calculatorCount, converterCount, fileConverterCount, downloaderCount }: HeroProps) {
+  const toolCount = calculatorCount + converterCount + fileConverterCount + downloaderCount;
 
   const services: Service[] = [
     {
@@ -45,6 +46,14 @@ export function Hero({ calculatorCount, converterCount, fileConverterCount }: He
       description: "Convert images and other files, right in your browser.",
       gradient: "from-orange-500 to-rose-600",
       count: fileConverterCount,
+    },
+    {
+      href: "/converters/downloaders",
+      icon: Download,
+      label: "Video Downloader",
+      description: "Paste a YouTube link, save it as MP3 or MP4.",
+      gradient: "from-red-500 to-rose-600",
+      count: downloaderCount,
       isNew: true,
     },
   ];
@@ -78,7 +87,7 @@ export function Hero({ calculatorCount, converterCount, fileConverterCount }: He
 
         <div className="animate-in fade-in slide-in-from-bottom-7 duration-700 mt-10">
           <p className="text-sm font-medium text-muted-foreground">Or jump straight to what you need</p>
-          <div className="mt-4 grid grid-cols-1 gap-4 text-left sm:grid-cols-3">
+          <div className="mt-4 grid grid-cols-1 gap-4 text-left sm:grid-cols-2 lg:grid-cols-4">
             {services.map((service) => (
               <Link
                 key={service.href}

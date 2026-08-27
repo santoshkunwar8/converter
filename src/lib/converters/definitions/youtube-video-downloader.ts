@@ -7,28 +7,52 @@ const OUTPUT_FORMATS: FileFormatOption[] = [
 ];
 
 const youtubeConverter: ConverterDefinition = {
-  name: "YouTube to MP3/MP4 Converter",
-  slug: "youtube-converter",
+  name: "YouTube Video Downloader",
+  slug: "youtube-video-downloader",
   description:
-    "Paste a YouTube link and download it as an MP3 or MP4 — video capped at 1080p to keep conversions fast.",
-  shortDescription: "Paste a YouTube link, download it as MP3 or MP4.",
+    "Free YouTube video downloader — paste a link to save it as MP3 (audio) or MP4 (video, up to 1080p). No software, no sign-up.",
+  shortDescription: "Download YouTube videos as MP3 or MP4 — paste a link, pick a format.",
   icon: Download,
   keywords: [
+    "youtube video downloader",
+    "youtube downloader",
     "youtube to mp3",
     "youtube to mp4",
-    "youtube converter",
-    "youtube downloader",
-    "youtube video downloader",
-    "yt to mp3",
+    "youtube mp3 converter",
+    "youtube mp4 converter",
     "download youtube video",
+    "download youtube videos",
+    "free youtube downloader",
+    "yt downloader",
+    "yt to mp3",
+    "save youtube video",
+    "online youtube downloader",
   ],
   isNew: true,
+  isPopular: true,
   kind: "url-download",
   platformLabel: "YouTube",
   outputFormats: OUTPUT_FORMATS,
+  seo: {
+    title: "YouTube Video Downloader — Save as MP3 or MP4 Free",
+    description:
+      "Download YouTube videos free as MP3 or MP4. Paste a link, pick a format, and save — no software or sign-up required.",
+    keywords: [
+      "youtube video downloader",
+      "youtube downloader online",
+      "download youtube video",
+      "youtube to mp3 converter",
+      "youtube to mp4 converter",
+      "free youtube downloader",
+    ],
+  },
   faq: [
     {
-      question: "Is it legal to convert YouTube videos this way?",
+      question: "Is this YouTube downloader free?",
+      answer: "Yes — pasting a link and downloading it as MP3 or MP4 is completely free, with no sign-up, no software install, and no watermark on the result.",
+    },
+    {
+      question: "Is it legal to download YouTube videos this way?",
       answer:
         "Only convert videos you own the rights to, or that are otherwise licensed for download and reuse (e.g. Creative Commons, or your own channel's content). Downloading copyrighted videos without permission can violate YouTube's Terms of Service and copyright law — this tool doesn't grant any rights to content you don't already have.",
     },

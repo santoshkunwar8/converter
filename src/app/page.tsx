@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/hero";
 import { getAllCalculators } from "@/lib/calculators/registry";
-import { getAllConverters, isFileConverter } from "@/lib/converters/registry";
+import { getAllConverters, isFileConverter, isDownloaderConverter } from "@/lib/converters/registry";
 import { buildMetadata } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/constants";
 
@@ -16,13 +16,15 @@ export default function HomePage() {
   const calculatorCount = getAllCalculators().length;
   const allConverters = getAllConverters();
   const fileConverterCount = allConverters.filter(isFileConverter).length;
-  const converterCount = allConverters.length - fileConverterCount;
+  const downloaderCount = allConverters.filter(isDownloaderConverter).length;
+  const converterCount = allConverters.length - fileConverterCount - downloaderCount;
 
   return (
     <Hero
       calculatorCount={calculatorCount}
       converterCount={converterCount}
       fileConverterCount={fileConverterCount}
+      downloaderCount={downloaderCount}
     />
   );
 }

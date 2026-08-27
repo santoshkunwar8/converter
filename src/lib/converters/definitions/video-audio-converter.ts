@@ -84,7 +84,7 @@ const videoAudioConverter: ConverterDefinition = {
         "GIFs are automatically capped at 480px wide and 12fps — larger animated GIFs get huge very quickly with no real quality benefit, so this keeps file sizes reasonable.",
     },
   ],
-  relatedSlugs: ["document-converter", "image-to-pdf"],
+  relatedSlugs: ["document-converter", "image-to-pdf", "youtube-video-downloader"],
 };
 
 export default videoAudioConverter;
