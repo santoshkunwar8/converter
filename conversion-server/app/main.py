@@ -5,9 +5,10 @@ import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
+from pydantic import BaseModel
 
 from .converters import (
     HEIC_EXTENSIONS,
@@ -17,7 +18,9 @@ from .converters import (
     OFFICE_EXTENSIONS,
     OFFICE_OUTPUT_FORMATS,
 )
-from .jobs import DATA_DIR, JOBS, Job, cleanup_loop, run_job
+from .downloader import DOWNLOAD_FORMATS, is_youtube_url
+from .jobs import DATA_DIR, JOBS, Job, cleanup_loop, run_job, run_url_job
+from .ratelimit import is_rate_limited
 
 MAX_UPLOAD_BYTES = int(os.environ.get("MAX_UPLOAD_MB", "150")) * 1024 * 1024
 CORS_ORIGINS = [o.strip() for o in os.environ.get("CORS_ORIGINS", "").split(",") if o.strip()]
@@ -90,6 +93,33 @@ async def create_job(file: UploadFile = File(...), target_format: str = Form(...
 
     JOBS[job_id] = Job(id=job_id)
     asyncio.create_task(run_job(job_id, input_path, target_format, file.filename or "output"))
+    return {"job_id": job_id, "status": "queued"}
+
+
+class UrlJobRequest(BaseModel):
+    url: str
+    target_format: str
+
+
+@app.post("/url-jobs")
+async def create_url_job(request: UrlJobRequest, http_request: Request):
+    client_ip = http_request.client.host if http_request.client else "unknown"
+    if is_rate_limited(client_ip):
+        raise HTTPException(429, "Too many requests — please wait a minute and try again.")
+
+    target_format = request.target_format.lower().lstrip(".")
+    if target_format not in DOWNLOAD_FORMATS:
+        raise HTTPException(400, f"Unsupported target format: .{target_format}")
+
+    if not is_youtube_url(request.url):
+        raise HTTPException(400, "Only YouTube URLs are supported.")
+
+    job_id = str(uuid.uuid4())
+    job_dir = DATA_DIR / job_id
+    job_dir.mkdir(parents=True, exist_ok=True)
+
+    JOBS[job_id] = Job(id=job_id)
+    asyncio.create_task(run_url_job(job_id, request.url, target_format))
     return {"job_id": job_id, "status": "queued"}
 
 

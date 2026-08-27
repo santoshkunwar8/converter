@@ -130,6 +130,20 @@ export interface ZipExtractConverterDefinition extends ConverterBase {
   acceptedExtensions: string[];
 }
 
+/**
+ * For converters whose input is a URL rather than a file the user already
+ * has (e.g. YouTube video -> MP3/MP4). Like `"remote-file"`, each request is
+ * an async job on the self-hosted conversion API, polled until done, then
+ * downloaded — but the server does the fetching, so it POSTs JSON to
+ * `/url-jobs` instead of uploading a file to `/jobs`.
+ */
+export interface UrlDownloadConverterDefinition extends ConverterBase {
+  kind: "url-download";
+  /** e.g. "YouTube" — used in UI copy (placeholder text, disclaimers). */
+  platformLabel: string;
+  outputFormats: FileFormatOption[];
+}
+
 export type ConverterDefinition =
   | NumericConverterDefinition
   | VisualConverterDefinition
@@ -139,4 +153,5 @@ export type ConverterDefinition =
   | RemoteFileConverterDefinition
   | FontConverterDefinition
   | ZipCreateConverterDefinition
-  | ZipExtractConverterDefinition;
+  | ZipExtractConverterDefinition
+  | UrlDownloadConverterDefinition;

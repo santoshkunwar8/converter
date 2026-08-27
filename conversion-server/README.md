@@ -1,8 +1,9 @@
 # QuickConvo Conversion API
 
-A small FastAPI service wrapping LibreOffice (DOCX/PPTX/XLSX ↔ PDF/ODT/ODP/ODS/TXT)
-and FFmpeg (audio/video conversion) behind Caddy for automatic HTTPS. Runs
-entirely on your own VPS — separate from the Next.js app, which stays on Vercel.
+A small FastAPI service wrapping LibreOffice (DOCX/PPTX/XLSX ↔ PDF/ODT/ODP/ODS/TXT),
+FFmpeg (audio/video conversion), and yt-dlp (YouTube URL → MP3/MP4) behind
+Caddy for automatic HTTPS. Runs entirely on your own VPS — separate from the
+Next.js app, which stays on Vercel.
 
 Design: upload a file → get a `job_id` → poll until `status: "done"` → download
 the result. Async because document/video conversions can take longer than a
@@ -14,7 +15,15 @@ here — the browser calls this API directly).
 - No auth on `/jobs` beyond CORS + file-size/type checks — anyone who knows the
   URL can submit a conversion. Fine for a low-traffic tool; if abuse becomes a
   problem, add rate limiting (e.g. a Caddy `rate_limit` directive, or Cloudflare
-  in front of the domain).
+  in front of the domain). `/url-jobs` (YouTube downloads) already has its own
+  per-IP limit (`app/ratelimit.py`) since that endpoint makes the server itself
+  fetch and transcode third-party video — a much higher abuse cost than a file
+  someone already uploaded.
+- `/url-jobs` only accepts `youtube.com`/`youtu.be` URLs (see
+  `app/downloader.py`'s `YOUTUBE_URL_RE`) — not a general download proxy for
+  yt-dlp's other 1000+ supported sites. YouTube also periodically changes
+  things in ways that break yt-dlp; if downloads start failing, try
+  `pip install -U yt-dlp` and rebuild before assuming something else broke.
 - No persistent storage — job files are deleted automatically after
   `JOB_TTL_SECONDS` (1 hour by default). Nothing is kept longer than that.
 - Single-process job queue — fine for one VPS. If you ever need multiple
@@ -112,6 +121,10 @@ free -h
 ```
 POST /jobs
   multipart/form-data: file=<binary>, target_format=<e.g. "pdf">
+  -> { "job_id": "...", "status": "queued" }
+
+POST /url-jobs
+  application/json: { "url": "https://www.youtube.com/watch?v=...", "target_format": "mp3"|"mp4" }
   -> { "job_id": "...", "status": "queued" }
 
 GET /jobs/{job_id}

@@ -20,6 +20,7 @@ import { CurrencyConverterShell } from "@/components/converters/currency-convert
 import { ImageFormatConverterView } from "@/components/converters/image-format-converter-view";
 import { ImageToPdfConverterView } from "@/components/converters/image-to-pdf-converter-view";
 import { RemoteFileConverterView } from "@/components/converters/remote-file-converter-view";
+import { UrlDownloadConverterView } from "@/components/converters/url-download-converter-view";
 import { FontConverterView } from "@/components/converters/font-converter-view";
 import { ZipCreatorView } from "@/components/converters/zip-creator-view";
 import { ZipExtractorView } from "@/components/converters/zip-extractor-view";
@@ -141,6 +142,8 @@ export default async function ConverterPage({ params }: { params: Promise<PagePa
             acceptedExtensions={conv.acceptedExtensions}
             outputFormats={conv.outputFormats}
           />
+        ) : conv.kind === "url-download" ? (
+          <UrlDownloadConverterView slug={conv.slug} platformLabel={conv.platformLabel} outputFormats={conv.outputFormats} />
         ) : conv.kind === "font" ? (
           <FontConverterView slug={conv.slug} outputFormats={conv.outputFormats} />
         ) : conv.kind === "zip-create" ? (

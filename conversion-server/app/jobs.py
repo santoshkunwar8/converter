@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Optional
 
 from .converters import ConversionError, convert
+from .downloader import DownloadError, download_youtube
 
 DATA_DIR = Path(os.environ.get("DATA_DIR", "/data/jobs"))
 JOB_TTL_SECONDS = int(os.environ.get("JOB_TTL_SECONDS", "3600"))
@@ -47,6 +48,25 @@ async def run_job(job_id: str, input_path: Path, target_format: str, original_na
         except Exception:
             job.status = "error"
             job.error = "Unexpected error during conversion"
+
+
+async def run_url_job(job_id: str, url: str, target_format: str) -> None:
+    job = JOBS[job_id]
+    async with _semaphore:
+        job.status = "processing"
+        loop = asyncio.get_event_loop()
+        try:
+            output_dir = DATA_DIR / job_id
+            output_path = await loop.run_in_executor(None, download_youtube, url, output_dir, target_format)
+            job.output_path = output_path
+            job.output_filename = f"youtube.{target_format}"
+            job.status = "done"
+        except DownloadError as e:
+            job.status = "error"
+            job.error = str(e)
+        except Exception:
+            job.status = "error"
+            job.error = "Unexpected error during download"
 
 
 async def cleanup_loop() -> None:

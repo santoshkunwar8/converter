@@ -1,3 +1,7 @@
 fastapi==0.115.6
 uvicorn[standard]==0.34.0
 python-multipart==0.0.20
+# Not pinned tightly on purpose — YouTube regularly breaks extractors and
+# yt-dlp ships fixes fast; `pip install -U yt-dlp` + rebuild when downloads
+# start failing.
+yt-dlp>=2026.8.19

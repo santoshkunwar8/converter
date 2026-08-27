@@ -48,6 +48,27 @@ export async function createConversionJob(file: File, targetFormat: string): Pro
   return data.job_id;
 }
 
+export async function createUrlConversionJob(url: string, targetFormat: string): Promise<string> {
+  const baseUrl = requireBaseUrl();
+
+  let res: Response;
+  try {
+    res = await fetch(`${baseUrl}/url-jobs`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url, target_format: targetFormat }),
+    });
+  } catch {
+    throw new ConversionApiError("Couldn't reach the conversion service. Please try again shortly.");
+  }
+  if (!res.ok) {
+    const body = await res.json().catch(() => null);
+    throw new ConversionApiError(body?.detail ?? `Request failed (${res.status}).`);
+  }
+  const data = (await res.json()) as { job_id: string };
+  return data.job_id;
+}
+
 export async function getJobStatus(jobId: string): Promise<JobStatusResponse> {
   const baseUrl = requireBaseUrl();
   const res = await fetch(`${baseUrl}/jobs/${jobId}`);
