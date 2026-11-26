@@ -28,7 +28,6 @@ import typography from "./definitions/typography";
 import videoAudioConverter from "./definitions/video-audio-converter";
 import volume from "./definitions/volume";
 import weight from "./definitions/weight";
-import youtubeVideoDownloader from "./definitions/youtube-video-downloader";
 import zipCreator from "./definitions/zip-creator";
 import zipExtractor from "./definitions/zip-extractor";
 
@@ -58,7 +57,6 @@ export const converters: ConverterDefinition[] = [
   videoAudioConverter,
   volume,
   weight,
-  youtubeVideoDownloader,
   zipCreator,
   zipExtractor,
 ];

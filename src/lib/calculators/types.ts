@@ -21,6 +21,10 @@ export interface CalculatorInput {
   options?: CalculatorSelectOption[];
   required?: boolean;
   helpText?: string;
+  /** Adds a drag slider over this range next to a number input. */
+  slider?: { min: number; max: number; step: number };
+  /** For a value stored in months: lets the visitor enter it in years instead. */
+  yearsToggle?: boolean;
 }
 
 export type ResultFormat = "number" | "currency" | "percent" | "date" | "duration" | "text";

@@ -18,6 +18,7 @@ export function BackgroundRemoverView({ slug }: { slug: string }) {
       dropDescription={`Up to ${formatBytes(MAX_IMAGE_FILE_BYTES)} each. Processed on your device, never uploaded.`}
       formats={["JPG", "PNG", "WEBP"]}
       previewResult
+      errorText="couldn't process this photo. Check your connection, or try another image."
       process={async (file) => {
         const blob = await removeBackground(file, setDownload);
         return { blob, extension: "png", note: `${formatBytes(blob.size)} transparent PNG` };

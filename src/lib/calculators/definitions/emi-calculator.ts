@@ -21,6 +21,8 @@ const emiCalculator: CalculatorDefinition = {
       min: 0,
       step: 100,
       placeholder: "15000",
+      defaultValue: 15000,
+      slider: { min: 1000, max: 100000, step: 500 },
     },
     {
       id: "interestRate",
@@ -32,6 +34,8 @@ const emiCalculator: CalculatorDefinition = {
       max: 100,
       step: 0.01,
       placeholder: "9",
+      defaultValue: 9,
+      slider: { min: 0, max: 30, step: 0.1 },
     },
     {
       id: "tenureMonths",
@@ -43,6 +47,9 @@ const emiCalculator: CalculatorDefinition = {
       max: 600,
       step: 1,
       placeholder: "36",
+      defaultValue: 36,
+      slider: { min: 1, max: 360, step: 1 },
+      yearsToggle: true,
     },
   ],
   resultFields: [
@@ -98,7 +105,7 @@ const emiCalculator: CalculatorDefinition = {
     {
       title: "$15,000 at 9% for 36 months",
       inputs: { principal: 15000, interestRate: 9, tenureMonths: 36 },
-      resultSummary: "≈ $477.03/month, $1,173 total interest",
+      resultSummary: "≈ $477/month, $2,172 total interest",
     },
   ],
   faq: [

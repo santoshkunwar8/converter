@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getConverterBySlug, getRelatedConverters, toToolSummary } from "@/lib/converters/registry";
 import { FORMAT_PAIRS, getFormatPair, cleanFormatLabel } from "@/lib/converters/format-pairs";
-import { CATEGORIES } from "@/lib/categories";
 import { buildMetadata } from "@/lib/seo";
 import { getToolHref } from "@/lib/routes";
 import { softwareApplicationJsonLd, howToJsonLd } from "@/lib/schema";
@@ -72,7 +71,6 @@ export default async function FormatPairPage({ params }: { params: Promise<PageP
   if (!resolved) notFound();
   const { conv, pair, toLabel } = resolved;
 
-  const categoryDef = CATEGORIES.converters;
   const path = `/converters/${slug}/${pairSlug}`;
   const related = getRelatedConverters(conv).map(toToolSummary);
   const siblingPairs = (FORMAT_PAIRS[slug] ?? []).filter((p) => p.slug !== pairSlug);
@@ -120,12 +118,12 @@ export default async function FormatPairPage({ params }: { params: Promise<PageP
 
       <div className="mt-4 flex items-start gap-4">
         <span
-          className={`flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-white ${categoryDef.gradient}`}
+          className="qc-tile size-12 rounded-2xl"
         >
           <conv.icon className="size-6" />
         </span>
         <div>
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+          <h1 className="text-3xl font-semibold sm:text-[44px] sm:leading-[1.1]">
             {pair.fromLabel} to {toLabel} Converter
           </h1>
           <p className="mt-1.5 max-w-2xl text-muted-foreground">

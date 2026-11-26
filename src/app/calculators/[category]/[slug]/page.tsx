@@ -75,12 +75,12 @@ export default async function CalculatorPage({ params }: { params: Promise<PageP
 
       <div className="mt-4 flex items-start gap-4">
         <span
-          className={`flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-white ${categoryDef.gradient}`}
+          className="qc-tile size-12 rounded-2xl"
         >
           <calc.icon className="size-6" />
         </span>
         <div>
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{calc.name}</h1>
+          <h1 className="text-3xl font-semibold sm:text-[44px] sm:leading-[1.1]">{calc.name}</h1>
           <p className="mt-1.5 max-w-2xl text-muted-foreground">{calc.description}</p>
         </div>
       </div>
@@ -99,7 +99,7 @@ export default async function CalculatorPage({ params }: { params: Promise<PageP
         <StepByStep steps={calc.steps} />
         <ExamplesSection examples={calc.examples} />
         <FaqAccordion faqs={calc.faq} />
-        <RelatedTools tools={related} />
+        <RelatedTools tools={related} title="People also use" />
       </div>
     </div>
   );

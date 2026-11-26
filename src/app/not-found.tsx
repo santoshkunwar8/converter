@@ -8,7 +8,7 @@ export default function NotFound() {
       <span className="flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
         <Calculator className="size-8" />
       </span>
-      <h1 className="mt-6 text-4xl font-bold tracking-tight">404</h1>
+      <h1 className="mt-6 text-5xl font-semibold">404</h1>
       <p className="mt-2 text-lg font-medium">This tool doesn&apos;t add up.</p>
       <p className="mt-2 text-muted-foreground">
         The page you&apos;re looking for doesn&apos;t exist or may have moved.

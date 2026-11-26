@@ -39,6 +39,8 @@ interface FileQueueViewProps {
   children?: ReactNode;
   /** Show the result image as a large preview, on a checkerboard so transparency is visible. */
   previewResult?: boolean;
+  /** Shown on a file that couldn't be processed. */
+  errorText: string;
 }
 
 /** Shared "drop files, process each one locally, download the results" UI. */
@@ -54,6 +56,7 @@ export function FileQueueView({
   process,
   children,
   previewResult,
+  errorText,
 }: FileQueueViewProps) {
   const [entries, setEntries] = useState<Entry[]>([]);
   const entriesRef = useRef<Entry[]>([]);
@@ -87,8 +90,8 @@ export function FileQueueView({
       let result: ProcessedFile | null = null;
       try {
         result = await process(file);
-      } catch (error) {
-        console.error(error);
+      } catch {
+        // Shown on the file's row.
       }
       if (latestRunRef.current.get(id) !== run) return;
       const url = result ? URL.createObjectURL(result.blob) : "";
@@ -185,7 +188,7 @@ export function FileQueueView({
                       {formatBytes(entry.file.size)}
                       {entry.status === "done" && entry.result && <> → {entry.result.note}</>}
                       {entry.status === "working" && <> — processing…</>}
-                      {entry.status === "error" && <span className="text-destructive"> — failed</span>}
+                      {entry.status === "error" && <span className="text-destructive"> — {errorText}</span>}
                     </p>
                   </div>
                   {entry.status === "working" && (

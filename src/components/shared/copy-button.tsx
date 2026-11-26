@@ -27,7 +27,7 @@ export function CopyButton({ value, label = "Copy", className }: CopyButtonProps
   }
 
   return (
-    <Button variant="outline" size="sm" onClick={handleCopy} className={cn("gap-1.5", className)}>
+    <Button variant="outline" size="sm" onClick={handleCopy} aria-label={label ? undefined : `Copy ${value}`} className={cn("gap-1.5", className)}>
       {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
       {label}
     </Button>

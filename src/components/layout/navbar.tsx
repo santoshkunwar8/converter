@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Calculator } from "lucide-react";
+import { Search } from "lucide-react";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -17,13 +17,13 @@ import { SITE_NAME } from "@/lib/constants";
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border/60 bg-background/80 glass-panel">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex shrink-0 items-center gap-2 font-semibold tracking-tight">
-          <span className="flex size-8 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-soft">
-            <Calculator className="size-4.5" />
+    <header className="sticky top-0 z-40 w-full border-b border-border glass-panel">
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-4 px-4 sm:px-6 lg:px-6">
+        <Link href="/" className="flex shrink-0 items-center gap-2 font-heading text-lg font-bold tracking-tight">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+            <Search className="size-4.5" strokeWidth={2.6} />
           </span>
-          <span className="hidden sm:inline">{SITE_NAME}</span>
+          {SITE_NAME}
         </Link>
 
         <NavigationMenu className="hidden md:flex">
@@ -36,6 +36,11 @@ export function Navbar() {
             <NavigationMenuItem>
               <NavigationMenuLink render={<Link href="/converters" />}>
                 Converters
+              </NavigationMenuLink>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuLink render={<Link href="/converters/files" />}>
+                File tools
               </NavigationMenuLink>
             </NavigationMenuItem>
             <NavigationMenuItem>

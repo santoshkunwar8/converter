@@ -175,7 +175,7 @@ export function ImageToPdfConverterView({ slug, acceptedInputTypes }: ImageToPdf
 
           {status === "error" && (
             <p className="mb-3 flex items-center gap-1.5 text-sm text-destructive">
-              <AlertCircle className="size-4" /> Couldn&apos;t generate the PDF. Try removing the largest image.
+              <AlertCircle className="size-4" /> Couldn&apos;t generate the PDF. One of the images may be damaged — remove it and try again.
             </p>
           )}
 

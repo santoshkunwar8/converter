@@ -26,6 +26,7 @@ export function FileCompressorView({ slug }: { slug: string }) {
       dropDescription={`Up to ${formatBytes(MAX_COMPRESS_FILE_BYTES)} each. Processed locally, never uploaded.`}
       formats={["JPG", "PNG", "WEBP", "PDF"]}
       settingsKey={level}
+      errorText="couldn't read this file. It may be damaged or password-protected."
       process={async (file) => {
         const result = await compressFile(file, level);
         const saved = Math.round((1 - result.blob.size / file.size) * 100);

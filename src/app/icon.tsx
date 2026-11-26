@@ -13,15 +13,14 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #4f46e5 0%, #6366f1 100%)",
+          background: "#5b84ff",
           borderRadius: 14,
-          color: "white",
-          fontSize: 36,
-          fontWeight: 800,
-          fontFamily: "sans-serif",
         }}
       >
-        ∑
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0b0c0f" strokeWidth="2.6" strokeLinecap="round">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="M15.5 15.5 20 20" />
+        </svg>
       </div>
     ),
     { ...size },

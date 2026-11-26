@@ -14,9 +14,17 @@ import { FavoriteButton } from "@/components/shared/favorite-button";
 import { getDefaultRawInputs, runCalculator, type CalculatorRunResult } from "@/lib/calculators/engine";
 import { loadCalculator } from "@/lib/calculators/loaders";
 import { formatResultValue } from "@/lib/format";
+import { LoanBreakdown } from "@/components/calculators/loan-breakdown";
+import { NumberField } from "@/components/calculators/number-field";
 import { useRecent } from "@/hooks/use-recent";
 import { SITE_URL } from "@/lib/constants";
 import type { CalculatorDefinition, CalculatorInput, CalculatorResultField } from "@/lib/calculators/types";
+
+/** Which inputs and result feed the breakdown, for the calculators that have one. */
+const LOAN_FIELDS: Record<string, { principal: string; term: string; monthsPerTerm: number; payment: string }> = {
+  "emi-calculator": { principal: "principal", term: "tenureMonths", monthsPerTerm: 1, payment: "emi" },
+  "loan-calculator": { principal: "loanAmount", term: "loanTermYears", monthsPerTerm: 12, payment: "monthlyPayment" },
+};
 
 interface CalculatorShellProps {
   slug: string;
@@ -61,11 +69,14 @@ export function CalculatorShell({ slug, category, inputs, resultFields }: Calcul
   const primaryValue =
     run?.success && primaryField ? formatResultValue(run.result[primaryField.id], primaryField) : null;
 
+  const loan = LOAN_FIELDS[slug];
+  const loanMonths = loan ? Math.round(Number(rawInputs[loan.term]) * loan.monthsPerTerm) : 0;
+
   const shareUrl = `${SITE_URL}/calculators/${category}/${slug}`;
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <div className="rounded-2xl border border-border bg-card p-6 shadow-soft sm:p-8">
+      <div className="rounded-3xl border border-border bg-card p-5 sm:p-7">
         <div className="mb-5 flex items-center justify-between">
           <h2 className="text-lg font-semibold">Inputs</h2>
           <Button variant="ghost" size="sm" onClick={handleReset} className="gap-1.5 text-muted-foreground">
@@ -81,7 +92,7 @@ export function CalculatorShell({ slug, category, inputs, resultFields }: Calcul
               <div key={input.id} className="space-y-1.5">
                 <Label htmlFor={input.id}>
                   {input.label}
-                  {input.unit && <span className="text-muted-foreground"> ({input.unit})</span>}
+                  {input.unit && !input.yearsToggle && <span className="text-muted-foreground"> ({input.unit})</span>}
                 </Label>
 
                 {input.type === "select" ? (
@@ -115,15 +126,18 @@ export function CalculatorShell({ slug, category, inputs, resultFields }: Calcul
                       </div>
                     ))}
                   </RadioGroup>
+                ) : input.type === "number" ? (
+                  <NumberField
+                    input={input}
+                    value={rawInputs[input.id] ?? ""}
+                    invalid={Boolean(error)}
+                    onChange={(value) => setValue(input.id, value)}
+                  />
                 ) : (
                   <Input
                     id={input.id}
-                    type={input.type === "number" ? "number" : input.type === "date" ? "date" : "text"}
-                    inputMode={input.type === "number" ? "decimal" : undefined}
+                    type={input.type === "date" ? "date" : "text"}
                     placeholder={input.placeholder}
-                    min={input.min}
-                    max={input.max}
-                    step={input.step}
                     value={rawInputs[input.id] ?? ""}
                     onChange={(e) => setValue(input.id, e.target.value)}
                     aria-invalid={Boolean(error)}
@@ -142,7 +156,7 @@ export function CalculatorShell({ slug, category, inputs, resultFields }: Calcul
       </div>
 
       <div className="flex flex-col gap-4">
-        <div className="rounded-2xl border border-border bg-gradient-to-br from-primary/5 via-card to-card p-6 shadow-soft sm:p-8">
+        <div className="rounded-3xl border border-input bg-popover p-5 sm:p-7">
           <h2 className="mb-5 text-lg font-semibold">Result</h2>
 
           {run && !run.success && run.formError ? (
@@ -161,7 +175,7 @@ export function CalculatorShell({ slug, category, inputs, resultFields }: Calcul
                     className={isPrimary ? "border-b border-border pb-4" : "flex items-center justify-between"}
                   >
                     <p className="text-sm text-muted-foreground">{field.label}</p>
-                    <p className={isPrimary ? "mt-1 text-4xl font-bold tracking-tight text-primary" : "font-medium"}>
+                    <p className={isPrimary ? "mt-1 font-heading text-5xl font-semibold tracking-tight break-words" : "font-mono text-lg"}>
                       {value}
                     </p>
                   </div>
@@ -170,6 +184,16 @@ export function CalculatorShell({ slug, category, inputs, resultFields }: Calcul
             </div>
           ) : (
             <p className="text-sm text-muted-foreground">Fill in the fields to see your result.</p>
+          )}
+
+          {/* The 1,200-month cap keeps a mistyped term from building a huge table. */}
+          {loan && run?.success && loanMonths > 0 && loanMonths <= 1200 && (
+            <LoanBreakdown
+              principal={Number(rawInputs[loan.principal])}
+              annualRate={Number(rawInputs.interestRate)}
+              months={loanMonths}
+              payment={Number(run.result[loan.payment])}
+            />
           )}
         </div>
 

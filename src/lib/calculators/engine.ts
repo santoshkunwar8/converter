@@ -72,6 +72,11 @@ export function runCalculator(
     return { success: false, errors: {}, formError: outcome.error };
   }
 
+  // Extreme inputs overflow to Infinity; say so instead of printing "$∞".
+  if (Object.values(outcome.values).some((v) => typeof v === "number" && !Number.isFinite(v))) {
+    return { success: false, errors: {}, formError: "Those numbers are too large to calculate. Try smaller values." };
+  }
+
   return { success: true, result: outcome.values };
 }
 

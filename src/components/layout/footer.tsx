@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Calculator, Mail } from "lucide-react";
+import { Mail, Search } from "lucide-react";
 import { CATEGORY_LIST } from "@/lib/categories";
 import { getCategoryHref } from "@/lib/routes";
 import { SITE_NAME } from "@/lib/constants";
@@ -14,13 +14,13 @@ export function Footer() {
   const popularConverters = getPopularConverters(5).map(convSummary);
 
   return (
-    <footer className="border-t border-border bg-muted/30" data-no-print="true">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <footer className="border-t border-border bg-card/60" data-no-print="true">
+      <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-5">
           <div className="col-span-2">
-            <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
-              <span className="flex size-8 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-                <Calculator className="size-4.5" />
+            <Link href="/" className="flex items-center gap-2 font-heading text-lg font-bold tracking-tight">
+              <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+                <Search className="size-4.5" strokeWidth={2.6} />
               </span>
               {SITE_NAME}
             </Link>

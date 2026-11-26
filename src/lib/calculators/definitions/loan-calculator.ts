@@ -21,6 +21,8 @@ const loanCalculator: CalculatorDefinition = {
       min: 0,
       step: 100,
       placeholder: "20000",
+      defaultValue: 20000,
+      slider: { min: 1000, max: 100000, step: 500 },
     },
     {
       id: "interestRate",
@@ -32,6 +34,8 @@ const loanCalculator: CalculatorDefinition = {
       max: 100,
       step: 0.01,
       placeholder: "6.5",
+      defaultValue: 6.5,
+      slider: { min: 0, max: 30, step: 0.1 },
     },
     {
       id: "loanTermYears",
@@ -43,6 +47,8 @@ const loanCalculator: CalculatorDefinition = {
       max: 50,
       step: 1,
       placeholder: "5",
+      defaultValue: 5,
+      slider: { min: 1, max: 30, step: 1 },
     },
   ],
   resultFields: [

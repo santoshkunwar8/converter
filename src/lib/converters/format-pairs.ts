@@ -44,10 +44,6 @@ export const FORMAT_PAIRS: Record<string, FormatPair[]> = {
     { slug: "woff-to-ttf", fromLabel: "WOFF", toFormatId: "ttf" },
     { slug: "otf-to-ttf", fromLabel: "OTF", toFormatId: "ttf" },
   ],
-  "youtube-video-downloader": [
-    { slug: "youtube-to-mp3", fromLabel: "YouTube", toFormatId: "mp3" },
-    { slug: "youtube-to-mp4", fromLabel: "YouTube", toFormatId: "mp4" },
-  ],
 };
 
 export function getFormatPair(converterSlug: string, pairSlug: string): FormatPair | undefined {

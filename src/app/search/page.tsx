@@ -32,6 +32,7 @@ export default async function SearchPage({
         <input
           type="text"
           name="q"
+          aria-label="Search tools"
           defaultValue={q}
           placeholder="Search calculators, converters..."
           autoFocus

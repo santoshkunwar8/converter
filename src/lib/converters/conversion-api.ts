@@ -71,7 +71,9 @@ export async function createUrlConversionJob(url: string, targetFormat: string):
 
 export async function getJobStatus(jobId: string): Promise<JobStatusResponse> {
   const baseUrl = requireBaseUrl();
-  const res = await fetch(`${baseUrl}/jobs/${jobId}`);
+  const res = await fetch(`${baseUrl}/jobs/${jobId}`).catch(() => {
+    throw new ConversionApiError("Lost connection to the conversion service. Please try again.");
+  });
   if (!res.ok) throw new ConversionApiError(`Couldn't check conversion status (${res.status}).`);
   return res.json();
 }

@@ -1,125 +1,91 @@
-import Link from "next/link";
-import { Sparkles, Calculator, ArrowLeftRight, Files, Download, type LucideIcon } from "lucide-react";
-import { SearchTrigger } from "@/components/shared/search-trigger";
+import { ArrowRight, Check } from "lucide-react";
+import { QuickAsk } from "@/components/home/quick-ask";
+import type { SearchableTool } from "@/types";
 
-interface HeroProps {
-  calculatorCount: number;
-  converterCount: number;
-  fileConverterCount: number;
-  downloaderCount: number;
-}
+const CARD = "qc-float absolute hidden w-56 rounded-2xl border border-input bg-popover p-4 shadow-soft-lg min-[1340px]:block";
+const MONO = "font-mono text-[11px] text-subtle";
 
-interface Service {
-  href: string;
-  icon: LucideIcon;
-  label: string;
-  description: string;
-  gradient: string;
-  count: number;
-  isNew?: boolean;
-}
-
-export function Hero({ calculatorCount, converterCount, fileConverterCount, downloaderCount }: HeroProps) {
-  const toolCount = calculatorCount + converterCount + fileConverterCount + downloaderCount;
-
-  const services: Service[] = [
-    {
-      href: "/calculators",
-      icon: Calculator,
-      label: "Calculators",
-      description: "Finance, health, math, and everyday calculations.",
-      gradient: "from-indigo-500 to-violet-600",
-      count: calculatorCount,
-    },
-    {
-      href: "/converters",
-      icon: ArrowLeftRight,
-      label: "Unit & Currency Converters",
-      description: "Length, weight, temperature, currency, and more.",
-      gradient: "from-teal-500 to-emerald-600",
-      count: converterCount,
-    },
-    {
-      href: "/converters/files",
-      icon: Files,
-      label: "File Converters",
-      description: "Convert images and other files, right in your browser.",
-      gradient: "from-orange-500 to-rose-600",
-      count: fileConverterCount,
-    },
-    {
-      href: "/converters/downloaders",
-      icon: Download,
-      label: "Video Downloader",
-      description: "Paste a YouTube link, save it as MP3 or MP4.",
-      gradient: "from-red-500 to-rose-600",
-      count: downloaderCount,
-      isNew: true,
-    },
-  ];
+export function Hero({ tools }: { tools: SearchableTool[] }) {
+  const toolCount = Math.floor(tools.length / 5) * 5;
 
   return (
-    <section className="relative overflow-hidden border-b border-border/60">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,theme(colors.primary/18%),transparent)]"
-      />
-      <div className="bg-grid-fade absolute inset-0 -z-20" aria-hidden="true" />
+    <div className="relative overflow-hidden">
+      <div aria-hidden="true" className="qc-dots absolute inset-0" />
 
-      <div className="mx-auto max-w-5xl px-4 py-20 text-center sm:px-6 sm:py-28 lg:px-8">
-        <div className="animate-in fade-in slide-in-from-bottom-3 duration-700 inline-flex items-center gap-1.5 rounded-full border border-border bg-card/80 px-3 py-1 text-xs font-medium text-muted-foreground shadow-soft">
-          <Sparkles className="size-3.5 text-primary" />
-          {toolCount}+ free calculators, converters &amp; file tools
+      {/* Decorative examples of what the tools do. */}
+      <div aria-hidden="true">
+        <div className={`${CARD} top-36 left-[calc(50%-650px)] -rotate-4`}>
+          <div className="qc-checker flex h-24 items-end justify-center overflow-hidden rounded-lg">
+            <Silhouette className="h-22 w-21 text-[#8fa6e8]" />
+          </div>
+          <div className="mt-2.5 flex justify-between text-xs">
+            <span className="font-mono text-muted-foreground">portrait.png</span>
+            <span className="font-semibold text-emerald-600 dark:text-emerald-300">BG removed</span>
+          </div>
         </div>
-
-        <h1 className="animate-in fade-in slide-in-from-bottom-4 duration-700 mt-6 text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-          Every calculation, <span className="text-primary">instantly.</span>
-        </h1>
-
-        <p className="animate-in fade-in slide-in-from-bottom-5 duration-700 mx-auto mt-5 max-w-xl text-balance text-lg text-muted-foreground">
-          Fast, accurate calculators and unit converters for finance, health, school, and everyday
-          life. No sign-up, no ads in your way.
-        </p>
-
-        <div className="animate-in fade-in slide-in-from-bottom-6 duration-700 mx-auto mt-8 flex max-w-md justify-center">
-          <SearchTrigger className="flex h-12 max-w-md text-base shadow-soft" />
+        <div className={`${CARD} top-[400px] left-[calc(50%-610px)] rotate-3 [animation-delay:-1.5s]`}>
+          <p className={MONO}>IMG_2041.HEIC</p>
+          <div className="mt-2 flex items-center gap-2 font-mono text-[13px]">
+            <span className="rounded-lg bg-secondary px-2.5 py-1.5">HEIC</span>
+            <ArrowRight className="size-4 text-primary" />
+            <span className="rounded-lg border border-primary px-2.5 py-1.5 text-soft-accent">JPG</span>
+          </div>
         </div>
-
-        <div className="animate-in fade-in slide-in-from-bottom-7 duration-700 mt-10">
-          <p className="text-sm font-medium text-muted-foreground">Or jump straight to what you need</p>
-          <div className="mt-4 grid grid-cols-1 gap-4 text-left sm:grid-cols-2 lg:grid-cols-4">
-            {services.map((service) => (
-              <Link
-                key={service.href}
-                href={service.href}
-                className="group relative flex flex-col gap-3 rounded-2xl border border-border bg-card p-5 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:shadow-soft-lg"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <span
-                    className={`flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white ${service.gradient}`}
-                  >
-                    <service.icon className="size-5" />
-                  </span>
-                  {service.isNew && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
-                      <Sparkles className="size-3" /> New
-                    </span>
-                  )}
-                </div>
-                <div>
-                  <h2 className="font-semibold leading-tight tracking-tight group-hover:text-primary">
-                    {service.label}
-                  </h2>
-                  <p className="mt-1 text-sm text-muted-foreground">{service.description}</p>
-                </div>
-                <span className="mt-auto pt-1 text-xs font-medium text-muted-foreground">
-                  {service.count} tool{service.count === 1 ? "" : "s"}
-                </span>
-              </Link>
+        <div className={`${CARD} top-36 right-[calc(50%-650px)] rotate-4 [animation-delay:-3s]`}>
+          <p className={`${MONO} flex justify-between`}>
+            report.pdf <span className="text-emerald-600 dark:text-emerald-300">−74%</span>
+          </p>
+          <div className="mt-2.5 space-y-1.5 font-mono text-xs">
+            <div className="flex items-center gap-2">
+              <span className="h-2 flex-1 rounded-full bg-input" />
+              4.2 MB
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="flex flex-1">
+                <span className="h-2 w-1/4 rounded-full bg-primary" />
+              </span>
+              1.1 MB
+            </div>
+          </div>
+        </div>
+        <div className={`${CARD} top-[380px] right-[calc(50%-620px)] -rotate-3 [animation-delay:-4.5s]`}>
+          <p className={MONO}>3 IMAGES → 1 PDF</p>
+          <div className="mt-2.5 flex items-center gap-1.5">
+            {[0, 1, 2].map((i) => (
+              <span key={i} className="h-11 w-8 rounded-md bg-input" />
             ))}
+            <ArrowRight className="size-4 text-primary" />
+            <span className="flex h-13 w-10 items-end justify-center rounded-md border border-primary pb-1 font-mono text-[9px] text-soft-accent">
+              PDF
+            </span>
           </div>
         </div>
       </div>
-    </section>
+
+      <section className="relative mx-auto flex max-w-[820px] flex-col items-center gap-5 px-4 pt-14 pb-14 text-center sm:px-6 sm:pt-24 sm:pb-18">
+        <ul className="flex flex-wrap justify-center gap-2 text-[13.5px] font-medium">
+          {["Free", "No sign-up", `${toolCount}+ tools`].map((badge) => (
+            <li key={badge} className="flex h-8.5 items-center gap-1.5 rounded-full border border-input bg-popover px-3.5">
+              <Check className="size-3.5 text-emerald-500" aria-hidden="true" />
+              {badge}
+            </li>
+          ))}
+        </ul>
+        <h1 className="text-[clamp(38px,6.4vw,84px)] leading-[0.98] font-semibold tracking-[-0.045em] text-balance">
+          Free tools that work <span className="text-primary sm:block">in your browser.</span>
+        </h1>
+        <p className="max-w-xl text-lg text-muted-foreground sm:text-xl">No sign-up. Fast and simple.</p>
+        <QuickAsk tools={tools} />
+      </section>
+    </div>
+  );
+}
+
+export function Silhouette({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 84 100" className={className} fill="currentColor" aria-hidden="true">
+      <circle cx="42" cy="30" r="20" />
+      <path d="M4 100c0-26 17-42 38-42s38 16 38 42z" />
+    </svg>
   );
 }
