@@ -5,12 +5,14 @@
 import type { ConverterDefinition } from "./types";
 import angle from "./definitions/angle";
 import area from "./definitions/area";
+import backgroundRemover from "./definitions/background-remover";
 import color from "./definitions/color";
 import cooking from "./definitions/cooking";
 import currency from "./definitions/currency";
 import digitalStorage from "./definitions/digital-storage";
 import documentConverter from "./definitions/document-converter";
 import energy from "./definitions/energy";
+import fileCompressor from "./definitions/file-compressor";
 import fontConverter from "./definitions/font-converter";
 import fuelEconomy from "./definitions/fuel-economy";
 import heicConverter from "./definitions/heic-converter";
@@ -33,12 +35,14 @@ import zipExtractor from "./definitions/zip-extractor";
 export const converters: ConverterDefinition[] = [
   angle,
   area,
+  backgroundRemover,
   color,
   cooking,
   currency,
   digitalStorage,
   documentConverter,
   energy,
+  fileCompressor,
   fontConverter,
   fuelEconomy,
   heicConverter,

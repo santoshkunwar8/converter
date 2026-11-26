@@ -5,3 +5,6 @@ python-multipart==0.0.20
 # yt-dlp ships fixes fast; `pip install -U yt-dlp` + rebuild when downloads
 # start failing.
 yt-dlp>=2026.8.19
+# yt-dlp plugin for the pot-provider sidecar (docker-compose.yml) — without a
+# PO token, YouTube blocks most requests from cloud/datacenter IPs.
+bgutil-ytdlp-pot-provider>=1.3.2

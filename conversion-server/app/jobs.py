@@ -69,6 +69,14 @@ async def run_url_job(job_id: str, url: str, target_format: str) -> None:
             job.error = "Unexpected error during download"
 
 
+def remove_leftover_jobs() -> None:
+    """Deletes job folders left by a previous run. JOBS lives in memory, so after
+    a restart nothing can serve those files and cleanup_loop never sees them."""
+    for path in DATA_DIR.iterdir():
+        if path.is_dir():
+            shutil.rmtree(path, ignore_errors=True)
+
+
 async def cleanup_loop() -> None:
     while True:
         await asyncio.sleep(600)

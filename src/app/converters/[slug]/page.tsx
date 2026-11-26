@@ -24,6 +24,8 @@ import { UrlDownloadConverterView } from "@/components/converters/url-download-c
 import { FontConverterView } from "@/components/converters/font-converter-view";
 import { ZipCreatorView } from "@/components/converters/zip-creator-view";
 import { ZipExtractorView } from "@/components/converters/zip-extractor-view";
+import { FileCompressorView } from "@/components/converters/file-compressor-view";
+import { BackgroundRemoverView } from "@/components/converters/background-remover-view";
 import { FaqAccordion } from "@/components/shared/faq-accordion";
 import { RelatedTools } from "@/components/shared/related-tools";
 import { EmptyState } from "@/components/shared/empty-state";
@@ -150,6 +152,10 @@ export default async function ConverterPage({ params }: { params: Promise<PagePa
           <ZipCreatorView slug={conv.slug} />
         ) : conv.kind === "zip-extract" ? (
           <ZipExtractorView slug={conv.slug} />
+        ) : conv.kind === "compress" ? (
+          <FileCompressorView slug={conv.slug} />
+        ) : conv.kind === "background-remove" ? (
+          <BackgroundRemoverView slug={conv.slug} />
         ) : (
           <ColorConverterView slug={conv.slug} />
         )}

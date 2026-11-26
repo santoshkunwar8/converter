@@ -24,6 +24,15 @@ here — the browser calls this API directly).
   yt-dlp's other 1000+ supported sites. YouTube also periodically changes
   things in ways that break yt-dlp; if downloads start failing, try
   `pip install -U yt-dlp` and rebuild before assuming something else broke.
+- YouTube blocks most requests from cloud/datacenter IPs (like this VPS)
+  with "Sign in to confirm you're not a bot" unless a valid proof-of-origin
+  token is attached. The `pot-provider` service in `docker-compose.yml`
+  (`brainicism/bgutil-ytdlp-pot-provider`) generates those tokens; `yt-dlp`
+  calls in `app/downloader.py` point at it via `POT_PROVIDER_URL`. If
+  YouTube changes its bot-detection again, this may need a bump —
+  check https://github.com/Brainicism/bgutil-ytdlp-pot-provider for updates
+  (keep the `bgutil-ytdlp-pot-provider` pip package version and the Docker
+  image version in step with each other, per that repo's docs).
 - No persistent storage — job files are deleted automatically after
   `JOB_TTL_SECONDS` (1 hour by default). Nothing is kept longer than that.
 - Single-process job queue — fine for one VPS. If you ever need multiple

@@ -19,16 +19,17 @@ from .converters import (
     OFFICE_OUTPUT_FORMATS,
 )
 from .downloader import DOWNLOAD_FORMATS, is_youtube_url
-from .jobs import DATA_DIR, JOBS, Job, cleanup_loop, run_job, run_url_job
+from .jobs import DATA_DIR, JOBS, Job, cleanup_loop, remove_leftover_jobs, run_job, run_url_job
 from .ratelimit import is_rate_limited
 
-MAX_UPLOAD_BYTES = int(os.environ.get("MAX_UPLOAD_MB", "150")) * 1024 * 1024
+MAX_UPLOAD_BYTES = int(os.environ.get("MAX_UPLOAD_MB", "40")) * 1024 * 1024
 CORS_ORIGINS = [o.strip() for o in os.environ.get("CORS_ORIGINS", "").split(",") if o.strip()]
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     DATA_DIR.mkdir(parents=True, exist_ok=True)
+    remove_leftover_jobs()
     task = asyncio.create_task(cleanup_loop())
     yield
     task.cancel()

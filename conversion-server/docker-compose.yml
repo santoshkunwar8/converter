@@ -6,11 +6,29 @@ services:
       - job-data:/data
     environment:
       - CORS_ORIGINS=${CORS_ORIGINS}
-      - MAX_UPLOAD_MB=${MAX_UPLOAD_MB:-150}
+      - MAX_UPLOAD_MB=${MAX_UPLOAD_MB:-40}
       - MAX_CONCURRENT_JOBS=${MAX_CONCURRENT_JOBS:-2}
       - JOB_TTL_SECONDS=${JOB_TTL_SECONDS:-3600}
+      - MAX_DURATION_SECONDS=${MAX_DURATION_SECONDS:-3600}
+      - URL_JOBS_RATE_LIMIT_MAX=${URL_JOBS_RATE_LIMIT_MAX:-5}
+      - URL_JOBS_RATE_LIMIT_WINDOW=${URL_JOBS_RATE_LIMIT_WINDOW:-60}
+      # Points yt-dlp's PO-token plugin at the pot-provider sidecar below —
+      # without a valid token, YouTube blocks most cloud/datacenter IPs with
+      # "Sign in to confirm you're not a bot".
+      - POT_PROVIDER_URL=http://pot-provider:4416
     expose:
       - "8000"
+    depends_on:
+      - pot-provider
+
+  # Generates proof-of-origin tokens so yt-dlp's YouTube requests look like a
+  # real browser instead of a flagged datacenter IP. See
+  # https://github.com/Brainicism/bgutil-ytdlp-pot-provider
+  pot-provider:
+    image: brainicism/bgutil-ytdlp-pot-provider:latest
+    restart: unless-stopped
+    expose:
+      - "4416"
 
   caddy:
     image: caddy:2-alpine

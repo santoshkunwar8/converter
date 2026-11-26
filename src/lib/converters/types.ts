@@ -144,6 +144,16 @@ export interface UrlDownloadConverterDefinition extends ConverterBase {
   outputFormats: FileFormatOption[];
 }
 
+/** For File Compressor: images and PDFs -> smaller files, client-side. */
+export interface CompressConverterDefinition extends ConverterBase {
+  kind: "compress";
+}
+
+/** For Background Remover: photo -> transparent PNG, using an on-device model. */
+export interface BackgroundRemoveConverterDefinition extends ConverterBase {
+  kind: "background-remove";
+}
+
 export type ConverterDefinition =
   | NumericConverterDefinition
   | VisualConverterDefinition
@@ -154,4 +164,6 @@ export type ConverterDefinition =
   | FontConverterDefinition
   | ZipCreateConverterDefinition
   | ZipExtractConverterDefinition
-  | UrlDownloadConverterDefinition;
+  | UrlDownloadConverterDefinition
+  | CompressConverterDefinition
+  | BackgroundRemoveConverterDefinition;

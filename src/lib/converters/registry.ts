@@ -21,6 +21,8 @@ const FILE_CONVERTER_KINDS = new Set<ConverterDefinition["kind"]>([
   "font",
   "zip-create",
   "zip-extract",
+  "compress",
+  "background-remove",
 ]);
 
 /** True for any converter whose UI is a file transformation, not numeric/visual math. Excludes

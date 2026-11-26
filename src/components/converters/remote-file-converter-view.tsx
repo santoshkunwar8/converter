@@ -22,7 +22,7 @@ import {
 import type { FileFormatOption } from "@/lib/converters/types";
 import { toast } from "sonner";
 
-const MAX_UPLOAD_BYTES = 150 * 1024 * 1024;
+const MAX_UPLOAD_BYTES = 40 * 1024 * 1024;
 
 interface QueuedFile {
   id: string;

@@ -20,6 +20,12 @@ YOUTUBE_URL_RE = re.compile(
 MAX_DURATION_SECONDS = int(os.environ.get("MAX_DURATION_SECONDS", "3600"))
 DOWNLOAD_FORMATS = {"mp3", "mp4"}
 
+# Without a PO token, YouTube blocks most requests from cloud/datacenter IPs
+# with "Sign in to confirm you're not a bot" — this points yt-dlp's
+# bgutil-ytdlp-pot-provider plugin at the sidecar in docker-compose.yml.
+POT_PROVIDER_URL = os.environ.get("POT_PROVIDER_URL", "http://127.0.0.1:4416")
+POT_PROVIDER_ARGS = ["--extractor-args", f"youtubepot-bgutilhttp:base_url={POT_PROVIDER_URL}"]
+
 
 class DownloadError(Exception):
     pass
@@ -34,7 +40,7 @@ def check_downloadable(url: str) -> None:
     hour-plus video or a livestream is rejected quickly instead of tying up
     a job slot for the full MAX_CONCURRENT_JOBS timeout."""
     result = subprocess.run(
-        ["yt-dlp", "--dump-single-json", "--no-warnings", "--skip-download", "--no-playlist", url],
+        ["yt-dlp", *POT_PROVIDER_ARGS, "--dump-single-json", "--no-warnings", "--skip-download", "--no-playlist", url],
         capture_output=True,
         text=True,
         timeout=60,
@@ -65,6 +71,7 @@ def download_youtube(url: str, output_dir: Path, target_format: str) -> Path:
     if target_format == "mp3":
         cmd = [
             "yt-dlp",
+            *POT_PROVIDER_ARGS,
             "--no-playlist",
             "-x",
             "--audio-format",
@@ -76,6 +83,7 @@ def download_youtube(url: str, output_dir: Path, target_format: str) -> Path:
     else:
         cmd = [
             "yt-dlp",
+            *POT_PROVIDER_ARGS,
             "--no-playlist",
             "-f",
             "bv*[height<=1080]+ba/b[height<=1080]",
